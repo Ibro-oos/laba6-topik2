@@ -174,7 +174,6 @@ fun TodoScreen(
         Text("Планировщик задач", style = MaterialTheme.typography.headlineMedium)
         Text("Активных задач: ${state.activeCount}", fontSize = 16.sp)
 
-        // Ввод новой задачи
         OutlinedTextField(
             value = state.title,
             onValueChange = { onCommand(Command.TitleChanged(it)) },
