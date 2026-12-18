@@ -159,8 +159,6 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-// ---------- UI ----------
-
 @Composable
 fun TodoScreen(
     state: TodoState,
@@ -187,7 +185,6 @@ fun TodoScreen(
             modifier = Modifier.fillMaxWidth()
         )
 
-        // Выбор приоритета
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Priority.entries.forEach { p ->
                 ChoiceButton(
@@ -218,7 +215,6 @@ fun TodoScreen(
             }
         }
 
-        // Список или пустое состояние
         val tasks = state.visibleTasks
         if (tasks.isEmpty()) {
             Text(
@@ -265,7 +261,6 @@ fun TaskRow(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        // Цветная полоска приоритета
         Box(
             modifier = Modifier
                 .size(width = 8.dp, height = 40.dp)
@@ -282,8 +277,6 @@ fun TaskRow(
         TextButton(onClick = onDelete) { Text("Удалить") }
     }
 }
-
-// ---------- Preview ----------
 
 @Preview(showBackground = true)
 @Composable
